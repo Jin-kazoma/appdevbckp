@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="signup_title">Create account</string>
+    <string name="signup_subtitle">Your classes, all in one place.</string>
+    <string name="field_full_name">Full Name</string>
+    <string name="field_full_name_placeholder">Enter your full name</string>
+    <string name="field_confirm_password">Confirm Password</string>
+    <string name="signup_password_hint">Use at least 8 characters for your password.</string>
+    <string name="signup_create_account">Create Account</string>
+    <string name="signup_have_account">Already have an account?</string>
+    <string name="signup_error_passwords_mismatch">Passwords don\'t match</string>
+    <string name="signup_error_email_in_use">Email already in use</string>
+    <string name="signup_error_name_required">Enter your full name</string>
+    <string name="signup_error_email_required">Enter your email</string>
+    <string name="signup_error_email_invalid">Enter a valid email</string>
+</resources>

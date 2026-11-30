@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="field_email">Email</string>
+    <string name="field_email_placeholder">you@example.com</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_placeholder">Enter password</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to see your schedule</string>
+    <string name="login_error">Incorrect email or password</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+</resources>

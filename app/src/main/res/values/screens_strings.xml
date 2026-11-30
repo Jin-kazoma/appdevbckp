@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language -->
+    <string name="lang_title">Language</string>
+    <string name="lang_intro">Choose your preferred app language.</string>
+
+    <!-- Reminder settings -->
+    <string name="rs_title">Reminder Settings</string>
+    <string name="rs_class_notifications">Class notifications</string>
+    <string name="rs_class_notifications_desc">Get notified before each class</string>
+    <string name="rs_default_reminder">Default reminder</string>
+    <string name="rs_minutes_before">%1$d minutes before</string>
+    <string name="rs_hour_before">1 hour before</string>
+    <string name="rs_alert_style">Alert style</string>
+    <string name="rs_sound">Sound</string>
+    <string name="rs_vibrate">Vibrate</string>
+    <string name="rs_silent">Silent</string>
+    <string name="rs_daily_summary">Daily summary</string>
+    <string name="rs_daily_summary_desc">A morning overview of today\'s classes</string>
+    <string name="rs_summary_time">Summary time</string>
+    <string name="rs_override_note">You can override these per class.</string>
+
+    <!-- Home empty state -->
+    <string name="home_empty_title">No classes yet</string>
+    <string name="home_empty_message">Build your schedule and get a friendly reminder before every class.</string>
+    <string name="home_empty_add">Add your first class</string>
+    <string name="home_empty_import">Import from file</string>
+</resources>

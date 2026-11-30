@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="class_details_label">Class details</string>
+    <string name="class_details_day">Day</string>
+    <string name="class_details_time">Time</string>
+    <string name="class_details_room">Room</string>
+    <string name="class_details_instructor">Instructor</string>
+    <string name="class_details_reminder">Reminder</string>
+    <string name="class_details_notes">Notes</string>
+    <string name="class_details_every_day">Every %1$s</string>
+    <string name="class_details_no_reminder">No reminder</string>
+    <string name="class_details_reminder_hour">1 hour before</string>
+    <string name="class_details_reminder_minutes">%1$d minutes before</string>
+    <string name="class_details_none">—</string>
+    <string name="class_details_edit">Edit</string>
+    <string name="class_details_delete">Delete</string>
+    <string name="class_details_delete_title">Delete %1$s?</string>
+    <string name="class_details_delete_message">This class and its reminders will be removed from your schedule.</string>
+    <string name="class_details_cancel">Cancel</string>
+    <string name="class_not_found">This class no longer exists.</string>
+    <string name="edit_class_title">Edit Class</string>
+    <string name="edit_class_save">Update Class</string>
+</resources>

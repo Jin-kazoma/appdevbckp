@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Good morning, %1$s</string>
+    <string name="home_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="home_greeting_evening">Good evening, %1$s</string>
+    <string name="home_next_class">Next class</string>
+    <string name="home_starts_in">Starts in %1$d min</string>
+    <string name="home_todays_classes">Today\'s Classes</string>
+    <string name="home_view_schedule">View schedule</string>
+    <string name="home_add_class">Add class</string>
+    <string name="home_notifications">Notifications</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_settings">Settings</string>
+</resources>

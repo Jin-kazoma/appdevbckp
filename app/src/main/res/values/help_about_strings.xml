@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Help & FAQ -->
+    <string name="faq_title">Help &amp; FAQ</string>
+    <string name="faq_intro">Quick answers to common questions.</string>
+    <string name="faq_q1">How do I add a class?</string>
+    <string name="faq_a1">Tap the + button on Home or Schedule, fill in the class details, then tap Save.</string>
+    <string name="faq_q2">How do I import my schedule?</string>
+    <string name="faq_a2">Open Add Class and choose Import, or tap Import from file on an empty Home screen. Pick a photo or PDF, check the classes we found, then save them.</string>
+    <string name="faq_q3">How do reminders work?</string>
+    <string name="faq_a3">Choose your default reminder time and alert style in Settings, under Reminder settings. You can also set a different reminder for each class.</string>
+    <string name="faq_q4">How do I edit or delete a class?</string>
+    <string name="faq_a4">Tap a class on Home or Schedule to open its details. From there you can edit or delete it.</string>
+    <string name="faq_q5">How do I change my password?</string>
+    <string name="faq_a5">Go to Settings, then Change password. Enter your current password and choose a new one.</string>
+    <string name="faq_q6">How do I switch to dark mode?</string>
+    <string name="faq_a6">Go to Settings, then Theme. Choose Light, Dark, or System to match your phone.</string>
+
+    <!-- About -->
+    <string name="app_about_title">About</string>
+    <string name="app_about_name">Class Schedule Reminder</string>
+    <string name="app_about_tagline">Never miss a class again.</string>
+    <string name="app_about_description">Class Schedule Reminder helps students keep their weekly classes in one place and get a friendly reminder before each one.</string>
+    <string name="app_about_version_label">Version</string>
+    <string name="app_about_version_value">1.0.0</string>
+    <string name="app_about_built_label">Built with</string>
+    <string name="app_about_built_value">Kotlin and Jetpack Compose</string>
+</resources>

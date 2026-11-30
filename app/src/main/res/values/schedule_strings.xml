@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedule_title">Schedule</string>
+    <string name="schedule_list">List</string>
+    <string name="schedule_timetable">Timetable</string>
+    <string name="schedule_today">Today</string>
+    <string name="schedule_legend_lecture">Lecture</string>
+    <string name="schedule_legend_lab">Lab</string>
+    <string name="schedule_legend_seminar">Seminar</string>
+
+    <plurals name="schedule_class_count">
+        <item quantity="one">%d class</item>
+        <item quantity="other">%d classes</item>
+    </plurals>
+
+    <string-array name="schedule_day_names">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+
+    <string-array name="schedule_day_initials">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+</resources>

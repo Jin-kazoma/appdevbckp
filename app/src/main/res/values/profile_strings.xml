@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_student_id">Student ID</string>
+    <string name="profile_school">School/University</string>
+    <string name="profile_course">Course/Program</string>
+    <string name="profile_year">Year Level</string>
+    <string name="profile_not_set">Not set</string>
+</resources>

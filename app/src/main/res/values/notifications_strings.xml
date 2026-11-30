@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_settings">Reminder settings</string>
+    <string name="notifications_today">TODAY</string>
+    <string name="notifications_earlier">EARLIER</string>
+    <string name="notifications_empty_title">No notifications yet</string>
+    <string name="notifications_empty_message">Class reminders and schedule updates will appear here.</string>
+</resources>

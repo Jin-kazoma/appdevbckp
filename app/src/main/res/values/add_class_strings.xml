@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_class_title">Add Class</string>
+    <string name="add_class_import">Import from file</string>
+    <string name="add_class_subject">Subject</string>
+    <string name="add_class_subject_hint">e.g. Math 101</string>
+    <string name="add_class_day">Day</string>
+    <string name="add_class_day_hint">Select day</string>
+    <string name="add_class_start">Start time</string>
+    <string name="add_class_end">End time</string>
+    <string name="add_class_room">Room</string>
+    <string name="add_class_room_hint">Room no.</string>
+    <string name="add_class_instructor">Instructor</string>
+    <string name="add_class_instructor_hint">Name</string>
+    <string name="add_class_color">Subject color</string>
+    <string name="add_class_reminder">Reminder</string>
+    <string name="add_class_reminder_hint">Notify me before class</string>
+    <string name="add_class_reminder_time">Reminder time</string>
+    <string name="add_class_notes">Notes</string>
+    <string name="add_class_notes_hint">Add materials or preparation notes</string>
+    <string name="add_class_save">Save Class</string>
+    <string name="add_class_error_required">Please fill in the highlighted fields</string>
+    <string name="add_class_error_time">End time must be after the start time</string>
+    <string name="add_class_conflict_title">Schedule Conflict</string>
+    <string name="add_class_conflict_message">Overlaps with %1$s. Save anyway?</string>
+    <string name="add_class_conflict_edit">Edit Time</string>
+    <string name="add_class_conflict_save">Save Anyway</string>
+
+    <string-array name="add_class_reminder_options">
+        <item>5 minutes before</item>
+        <item>10 minutes before</item>
+        <item>15 minutes before</item>
+        <item>30 minutes before</item>
+        <item>1 hour before</item>
+    </string-array>
+</resources>

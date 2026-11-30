@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="imp_title">Import Schedule</string>
+    <string name="imp_review_title">Review Classes</string>
+    <string name="imp_intro">Upload a photo or PDF of your schedule and we\'ll create your classes.</string>
+    <string name="imp_take_photo">Take a photo</string>
+    <string name="imp_take_photo_desc">Capture your printed schedule</string>
+    <string name="imp_gallery">Choose from gallery</string>
+    <string name="imp_gallery_desc">Select a photo on your device</string>
+    <string name="imp_pdf">Upload PDF</string>
+    <string name="imp_pdf_desc">Choose a schedule document</string>
+    <string name="imp_supported">Supported: JPG, PNG, PDF</string>
+
+    <string name="imp_reading">Reading your schedule...</string>
+    <string name="imp_reading_hint">Finding subjects, times and rooms</string>
+    <string name="imp_file_info">%1$s · 1 page</string>
+    <string name="imp_cancel">Cancel</string>
+
+    <string name="imp_found">We found %1$d classes. Check the details before saving.</string>
+    <string name="imp_check_time">Check time</string>
+    <string name="imp_save">Save %1$d Classes</string>
+    <string name="imp_edit_title">Edit class</string>
+    <string name="imp_field_name">Class name</string>
+    <string name="imp_field_room">Room</string>
+    <string name="imp_field_instructor">Instructor</string>
+    <string name="imp_start">Start</string>
+    <string name="imp_end">End</string>
+    <string name="imp_save_edit">Save</string>
+
+    <string name="imp_failed_title">We couldn\'t read this file</string>
+    <string name="imp_failed_hint">Use a clear, well-lit photo</string>
+    <string name="imp_try_again">Try Again</string>
+    <string name="imp_add_manually">Add Manually</string>
+
+    <string name="imp_success_title">%1$d classes added</string>
+    <string name="imp_success_hint">Your schedule is ready. You\'re all set for the week.</string>
+    <string name="imp_view_schedule">View Schedule</string>
+</resources>

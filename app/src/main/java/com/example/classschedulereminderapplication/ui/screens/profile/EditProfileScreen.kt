@@ -1,6 +1,8 @@
 package com.example.classschedulereminderapplication.ui.screens.profile
 
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,8 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -46,14 +48,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AuthRepository
+import com.example.classschedulereminderapplication.data.ProfilePhoto
 import com.example.classschedulereminderapplication.ui.components.AppIcons
 import com.example.classschedulereminderapplication.ui.components.AppTextField
+import com.example.classschedulereminderapplication.ui.components.Avatar
 import com.example.classschedulereminderapplication.ui.components.PrimaryButton
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
 
 /**
  * Edit Profile screen (Figma "Edit Profile" 51:10641).
  * The email is shown but cannot be changed (it is the account's login).
+ * The photo is saved as soon as it is picked.
  */
 @Composable
 fun EditProfileScreen(
@@ -69,11 +74,22 @@ fun EditProfileScreen(
     var studentId by remember { mutableStateOf(profile.studentId) }
     var school by remember { mutableStateOf(profile.school) }
     var course by remember { mutableStateOf(profile.course) }
-    var yearLevel by remember { mutableStateOf(profile.yearLevel) }
+    var yearLevel by remember { mutableStateOf(com.example.classschedulereminderapplication.data.YearLevels.canonical(profile.yearLevel)) }
     var nameError by remember { mutableStateOf(false) }
+    var photoPath by remember { mutableStateOf(profile.photoPath) }
 
-    val photoMessage = stringResource(R.string.edit_profile_photo_later)
-    val showPhotoMessage = { Toast.makeText(context, photoMessage, Toast.LENGTH_SHORT).show() }
+    val failedMessage = stringResource(R.string.edit_profile_photo_failed)
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            val saved = ProfilePhoto.save(context, uri)
+            if (saved != null) {
+                photoPath = saved
+            } else {
+                Toast.makeText(context, failedMessage, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    val pickPhoto = { picker.launch("image/*") }
 
     Column(
         modifier = modifier
@@ -125,19 +141,12 @@ fun EditProfileScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Box(modifier = Modifier.size(80.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(CircleShape)
-                            .background(colors.primaryContainer),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = name.trim().ifBlank { "S" }.first().uppercase(),
-                            style = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.SemiBold),
-                            color = colors.primary
-                        )
-                    }
+                    Avatar(
+                        name = name,
+                        photoPath = photoPath,
+                        size = 80.dp,
+                        fontSize = 36.sp
+                    )
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
@@ -145,7 +154,7 @@ fun EditProfileScreen(
                             .clip(CircleShape)
                             .background(colors.primary)
                             .border(2.dp, colors.background, CircleShape)
-                            .clickable { showPhotoMessage() },
+                            .clickable { pickPhoto() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -160,8 +169,19 @@ fun EditProfileScreen(
                     text = stringResource(R.string.edit_profile_change_photo),
                     style = TextStyle(fontSize = 14.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.primary,
-                    modifier = Modifier.clickable { showPhotoMessage() }
+                    modifier = Modifier.clickable { pickPhoto() }
                 )
+                if (photoPath.isNotBlank()) {
+                    Text(
+                        text = stringResource(R.string.edit_profile_remove_photo),
+                        style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                        color = colors.error,
+                        modifier = Modifier.clickable {
+                            ProfilePhoto.remove(context)
+                            photoPath = ""
+                        }
+                    )
+                }
             }
 
             // Fields
@@ -208,8 +228,8 @@ fun EditProfileScreen(
                     label = stringResource(R.string.edit_profile_year),
                     placeholder = stringResource(R.string.edit_profile_year_hint),
                     options = stringArrayResource(R.array.edit_profile_year_levels).toList(),
-                    selected = yearLevel,
-                    onSelect = { yearLevel = it }
+                    selected = com.example.classschedulereminderapplication.data.YearLevels.display(yearLevel, stringArrayResource(R.array.edit_profile_year_levels).toList()),
+                    onSelect = { yearLevel = com.example.classschedulereminderapplication.data.YearLevels.canonical(it) }
                 )
             }
 

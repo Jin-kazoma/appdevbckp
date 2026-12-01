@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -41,14 +40,14 @@ import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AuthRepository
 import com.example.classschedulereminderapplication.ui.components.AppDialog
 import com.example.classschedulereminderapplication.ui.components.AppIcons
+import com.example.classschedulereminderapplication.ui.components.Avatar
 import com.example.classschedulereminderapplication.ui.components.BottomNavBar
 import com.example.classschedulereminderapplication.ui.components.BottomNavItem
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
 import com.example.classschedulereminderapplication.ui.theme.ErrorRed
 
-private val DangerSoft: Color
-    @Composable get() = MaterialTheme.colorScheme.errorContainer
+private val DangerSoft = Color(0xFFFDEBEC)
 
 /**
  * Settings screen (Figma "Settings" 51:10163). Rows open other screens; Log Out asks first.
@@ -148,8 +147,9 @@ fun SettingsScreen(
 private fun ProfileCard(onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(16.dp)
-    val name = AuthRepository.currentUserName.ifBlank { "Student" }
-    val email = AuthRepository.currentUserEmail
+    val profile = AuthRepository.currentProfile()
+    val name = profile.name.ifBlank { "Student" }
+    val email = profile.email
 
     Row(
         modifier = Modifier
@@ -163,19 +163,12 @@ private fun ProfileCard(onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(colors.primaryContainer),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = name.first().uppercase(),
-                style = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
-                color = colors.primary
-            )
-        }
+        Avatar(
+            name = name,
+            photoPath = profile.photoPath,
+            size = 48.dp,
+            fontSize = 18.sp
+        )
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(4.dp)

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fpw_title">Forgot password?</string>
+    <string name="fpw_message">Enter the email of your account. We\'ll send you a temporary password.</string>
+    <string name="fpw_email">Email</string>
+    <string name="fpw_email_hint">you@example.com</string>
+    <string name="fpw_send">Send temporary password</string>
+    <string name="fpw_sending">Sending…</string>
+    <string name="fpw_back_to_login">Back to login</string>
+    <string name="fpw_sent_title">Check your email</string>
+    <string name="fpw_sent_message">We sent a temporary password to %1$s. Log in with it, then change it in Settings → Change Password. If you can\'t find it, check your Spam folder.</string>
+    <string name="fpw_error_invalid">Please enter a valid email address.</string>
+    <string name="fpw_error_no_account">No account uses this email.</string>
+    <string name="fpw_error_demo">The demo account can\'t be reset.</string>
+    <string name="fpw_error_not_configured">Email sending isn\'t set up in this app yet.</string>
+    <string name="fpw_error_failed">We couldn\'t send the email. Check your internet connection and try again.</string>
+    <string name="fpw_mail_subject">Your temporary password</string>
+    <string name="fpw_mail_body">Hello,\n\nYour temporary password for Class Schedule Reminder is:\n\n%1$s\n\nLog in with it, then change it in Settings > Change Password.\n\nIf you did not ask for this, you can ignore this email.</string>
+</resources>

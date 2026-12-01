@@ -28,11 +28,11 @@ import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.model.ClassItem
 
-/** Blue "Next class" countdown card at the top of Home. Tap it to open the class. */
+/** Blue "Next class" card at the top of Home. Tap it to open the class. */
 @Composable
 fun NextClassCard(
     item: ClassItem,
-    minutesUntilStart: Int,
+    statusText: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
@@ -65,7 +65,7 @@ fun NextClassCard(
                 color = ink.copy(alpha = 0.8f)
             )
             Text(
-                text = stringResource(R.string.home_starts_in, minutesUntilStart),
+                text = statusText,
                 style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
                 color = ink,
                 modifier = Modifier

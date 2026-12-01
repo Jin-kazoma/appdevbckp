@@ -1,6 +1,11 @@
 package com.example.classschedulereminderapplication.ui.screens.settings
 
+import android.Manifest
 import android.app.TimePickerDialog
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -48,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AlertStyle
 import com.example.classschedulereminderapplication.data.AppSettings
+import com.example.classschedulereminderapplication.data.ReminderNotifier
 import com.example.classschedulereminderapplication.ui.components.AppIcons
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
@@ -181,7 +187,59 @@ fun ReminderSettingsScreen(
                     color = colors.primary
                 )
             }
+
+            // ---- Test button ----
+            TestReminderButton()
         }
+    }
+}
+
+@Composable
+private fun TestReminderButton() {
+    val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val shape = RoundedCornerShape(12.dp)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) ReminderNotifier.postTest(context)
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .clip(shape)
+                .background(colors.surface)
+                .border(1.dp, colors.primary, shape)
+                .clickable {
+                    if (ReminderNotifier.notificationsAllowed(context)) {
+                        ReminderNotifier.postTest(context)
+                    } else if (Build.VERSION.SDK_INT >= 33) {
+                        Toast.makeText(context, R.string.rem_permission_denied, Toast.LENGTH_LONG).show()
+                        launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                },
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = AppIcons.Bell,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                tint = colors.primary
+            )
+            Text(
+                text = stringResource(R.string.rem_test_button),
+                modifier = Modifier.padding(start = 8.dp),
+                style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+                color = colors.primary
+            )
+        }
+        Text(
+            text = stringResource(R.string.rem_test_desc),
+            style = TextStyle(fontSize = 12.sp),
+            color = colors.onSurfaceVariant
+        )
     }
 }
 

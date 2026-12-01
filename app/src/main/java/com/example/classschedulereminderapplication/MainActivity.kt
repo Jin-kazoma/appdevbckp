@@ -1,5 +1,6 @@
 package com.example.classschedulereminderapplication
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,12 +10,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import com.example.classschedulereminderapplication.data.AppStorage
+import com.example.classschedulereminderapplication.data.LocaleHelper
 import com.example.classschedulereminderapplication.data.ThemeMode
 import com.example.classschedulereminderapplication.data.ThemeSettings
 import com.example.classschedulereminderapplication.navigation.AppNavHost
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
 
 class MainActivity : ComponentActivity() {
+
+    // Use the language chosen in Settings for every text in the app
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

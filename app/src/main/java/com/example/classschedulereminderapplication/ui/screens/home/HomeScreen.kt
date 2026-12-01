@@ -23,7 +23,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,24 +43,28 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AuthRepository
+import com.example.classschedulereminderapplication.data.NotificationRepository
 import com.example.classschedulereminderapplication.data.SampleClasses
+import com.example.classschedulereminderapplication.data.UpcomingClass
 import com.example.classschedulereminderapplication.data.model.ClassItem
+import com.example.classschedulereminderapplication.data.model.formatTime
 import com.example.classschedulereminderapplication.ui.components.AppIcons
+import com.example.classschedulereminderapplication.ui.components.Avatar
 import com.example.classschedulereminderapplication.ui.components.BottomNavBar
 import com.example.classschedulereminderapplication.ui.components.BottomNavItem
 import com.example.classschedulereminderapplication.ui.components.ClassCard
 import com.example.classschedulereminderapplication.ui.components.NextClassCard
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
 /**
- * Home screen. Shows the next class and today's classes, or the
- * "No classes yet" page when the schedule is empty.
- * For now the classes are sample data and "Starts in 25 min" is fixed.
+ * Home screen. Shows the class that is running or starting next, and today's classes,
+ * or the "No classes yet" page when the schedule is empty.
  */
 @Composable
 fun HomeScreen(
@@ -69,6 +77,18 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onImportClick: () -> Unit = {}
 ) {
+    // Re-check the time every 30 seconds so the countdown stays correct
+    var tick by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            tick += 1
+        }
+    }
+    val upcoming = remember(tick) { SampleClasses.upcoming() }; com.example.classschedulereminderapplication.ui.components.RequestNotificationPermission()
+    val todays = remember(tick) { SampleClasses.todaysClasses }
+    val profile = AuthRepository.currentProfile()
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -76,8 +96,9 @@ fun HomeScreen(
             .statusBarsPadding()
     ) {
         HomeHeader(
-            userName = AuthRepository.currentUserName,
-            hasUnread = true,
+            userName = profile.name,
+            photoPath = profile.photoPath,
+            hasUnread = NotificationRepository.hasUnread,
             onNotificationsClick = onNotificationsClick,
             onProfileClick = onProfileClick
         )
@@ -96,11 +117,13 @@ fun HomeScreen(
                         .padding(start = 16.dp, end = 16.dp, bottom = 88.dp), // room for the + button
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    NextClassCard(
-                        item = SampleClasses.nextClass,
-                        minutesUntilStart = 25,
-                        onClick = { onClassClick(SampleClasses.nextClass) }
-                    )
+                    if (upcoming != null) {
+                        NextClassCard(
+                            item = upcoming.item,
+                            statusText = upcomingStatus(upcoming),
+                            onClick = { onClassClick(upcoming.item) }
+                        )
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -120,9 +143,17 @@ fun HomeScreen(
                         )
                     }
 
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SampleClasses.todaysClasses.forEach { item ->
-                            ClassCard(item = item, onClick = { onClassClick(item) })
+                    if (todays.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.home_no_classes_today),
+                            style = TextStyle(fontSize = 14.sp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            todays.forEach { item ->
+                                ClassCard(item = item, onClick = { onClassClick(item) })
+                            }
                         }
                     }
                 }
@@ -140,7 +171,34 @@ fun HomeScreen(
     }
 }
 
-/** "No classes yet" page (Figma "Home - Empty" 6:13612). */
+/** The text in the pill of the Next class card. */
+@Composable
+private fun upcomingStatus(up: UpcomingClass): String {
+    return when {
+        up.inProgress -> stringResource(R.string.home_in_progress)
+        up.daysAhead == 0 -> {
+            val minutes = up.minutesUntil.coerceAtLeast(1)
+            if (minutes < 60) {
+                stringResource(R.string.home_starts_in, minutes)
+            } else {
+                stringResource(R.string.home_starts_in_hours, minutes / 60, minutes % 60)
+            }
+        }
+        up.daysAhead == 1 ->
+            stringResource(R.string.home_next_tomorrow, formatTime(up.item.startMinutes))
+        else ->
+            stringResource(R.string.home_next_later, shortDayName(up.item.day), formatTime(up.item.startMinutes))
+    }
+}
+
+/** "Mon", "Tue" ... in the app's language. day: 0 = Monday ... 6 = Sunday. */
+private fun shortDayName(day: Int): String {
+    val calendar = Calendar.getInstance()
+    calendar.set(Calendar.DAY_OF_WEEK, ((day + 1) % 7) + 1)
+    return SimpleDateFormat("EEE", Locale.getDefault()).format(calendar.time)
+}
+
+/** "No classes yet" page. */
 @Composable
 private fun EmptyHome(
     onAddClick: () -> Unit,
@@ -291,6 +349,7 @@ private fun EmptyIllustration() {
 @Composable
 private fun HomeHeader(
     userName: String,
+    photoPath: String,
     hasUnread: Boolean,
     onNotificationsClick: () -> Unit,
     onProfileClick: () -> Unit
@@ -316,19 +375,12 @@ private fun HomeHeader(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(colors.primaryContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = firstName.first().uppercase(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.primary
-                )
-            }
+            Avatar(
+                name = firstName,
+                photoPath = photoPath,
+                size = 44.dp,
+                fontSize = 18.sp
+            )
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp)

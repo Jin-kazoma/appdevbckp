@@ -1,5 +1,8 @@
 package com.example.classschedulereminderapplication.ui.screens.settings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -34,16 +38,28 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AppSettings
+import com.example.classschedulereminderapplication.data.AppStorage
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
 
+private class LanguageOption(val name: String, val native: String, val available: Boolean)
+
 private val languages = listOf(
-    "English" to "English",
-    "Filipino" to "Filipino",
-    "Spanish" to "Español",
-    "Japanese" to "日本語",
-    "Korean" to "한국어"
+    LanguageOption("English", "English", true),
+    LanguageOption("Filipino", "Filipino", true),
+    LanguageOption("Spanish", "Español", true),
+    LanguageOption("Japanese", "日本語", false),
+    LanguageOption("Korean", "한국어", false)
 )
+
+private fun findActivity(context: Context): Activity? {
+    var current = context
+    while (current is ContextWrapper) {
+        if (current is Activity) return current
+        current = current.baseContext
+    }
+    return null
+}
 
 /** Language screen (Figma "Language" 51:10785). */
 @Composable
@@ -53,6 +69,7 @@ fun LanguageScreen(
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(16.dp)
+    val context = LocalContext.current
 
     Column(
         modifier = modifier
@@ -108,12 +125,19 @@ fun LanguageScreen(
                     .background(colors.surface)
                     .border(1.dp, CardBorder, shape)
             ) {
-                languages.forEachIndexed { index, (name, native) ->
+                languages.forEach { option ->
                     LanguageRow(
-                        name = name,
-                        native = native,
-                        selected = AppSettings.language == name,
-                        onClick = { AppSettings.language = name }
+                        name = option.name,
+                        native = option.native,
+                        available = option.available,
+                        selected = AppSettings.language == option.name,
+                        onClick = {
+                            if (option.available && AppSettings.language != option.name) {
+                                AppSettings.language = option.name
+                                AppStorage.save(context)               // remember it right now
+                                findActivity(context)?.recreate()      // redraw everything in the new language
+                            }
+                        }
                     )
                 }
             }
@@ -125,6 +149,7 @@ fun LanguageScreen(
 private fun LanguageRow(
     name: String,
     native: String,
+    available: Boolean,
     selected: Boolean,
     onClick: () -> Unit
 ) {
@@ -133,7 +158,7 @@ private fun LanguageRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(if (selected) colors.primaryContainer else colors.surface)
-            .clickable(onClick = onClick)
+            .clickable(enabled = available, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -144,7 +169,9 @@ private fun LanguageRow(
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                 ),
-                color = if (selected) colors.primary else colors.onSurface
+                color = if (selected) colors.primary
+                else if (available) colors.onSurface
+                else colors.onSurfaceVariant
             )
             Text(
                 text = native,
@@ -152,7 +179,19 @@ private fun LanguageRow(
                 color = colors.onSurfaceVariant
             )
         }
-        LanguageRadio(selected = selected)
+        if (available) {
+            LanguageRadio(selected = selected)
+        } else {
+            Text(
+                text = stringResource(R.string.lang_coming_soon),
+                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
+                color = colors.onSurfaceVariant,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(colors.surfaceVariant)
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+        }
     }
 }
 

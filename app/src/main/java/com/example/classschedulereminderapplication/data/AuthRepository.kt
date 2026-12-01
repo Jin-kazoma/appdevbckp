@@ -12,7 +12,8 @@ data class UserProfile(
     val studentId: String,
     val school: String,
     val course: String,
-    val yearLevel: String
+    val yearLevel: String,
+    val photoPath: String = ""
 )
 
 /**
@@ -27,7 +28,8 @@ object AuthRepository {
         var studentId: String = "",
         var school: String = "",
         var course: String = "",
-        var yearLevel: String = ""
+        var yearLevel: String = "",
+        var photoPath: String = ""
     )
 
     private fun newSalt(): String {
@@ -57,7 +59,7 @@ object AuthRepository {
 
     init {
         // Demo account for testing - remove before handing in
-        accounts["student@uni.edu"] = newAccount(
+        accounts[AppStorage.DEMO_EMAIL] = newAccount(
             password = "password123",
             name = "Student",
             studentId = "242014",
@@ -81,6 +83,7 @@ object AuthRepository {
         if (account != null && account.hash == hashOf(account.salt, password)) {
             currentUserName = account.name
             currentUserEmail = key
+            AppStorage.onUserChanged(key)
             return true
         }
         return false
@@ -94,12 +97,14 @@ object AuthRepository {
         accounts[key] = newAccount(password, name)
         currentUserName = name
         currentUserEmail = key
+        AppStorage.onUserChanged(key)
         return true
     }
 
     fun logout() {
         currentUserName = ""
         currentUserEmail = ""
+        AppStorage.onUserChanged("")
     }
 
     /** True if this is the logged-in person's current password. */
@@ -115,6 +120,27 @@ object AuthRepository {
         account.hash = hashOf(account.salt, newPassword)
     }
 
+    // ---- Forgot password (used in Part 5) ----
+
+    fun hasAccount(email: String): Boolean = accounts.containsKey(email.trim().lowercase())
+
+    /** A random password that is easy to read (no 0/O or 1/l/I). */
+    fun newTemporaryPassword(): String {
+        val letters = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"
+        val random = SecureRandom()
+        return (1..8).map { letters[random.nextInt(letters.length)] }.joinToString("")
+    }
+
+    /** Sets a new password for any account (used after the temporary password was emailed). */
+    fun setPasswordFor(email: String, newPassword: String): Boolean {
+        val account = accounts[email.trim().lowercase()] ?: return false
+        account.salt = newSalt()
+        account.hash = hashOf(account.salt, newPassword)
+        return true
+    }
+
+    // ---- Profile ----
+
     /** The details of the logged-in person (used by the Profile screen). */
     fun currentProfile(): UserProfile {
         val account = accounts[currentUserEmail]
@@ -124,7 +150,8 @@ object AuthRepository {
             studentId = account?.studentId ?: "",
             school = account?.school ?: "",
             course = account?.course ?: "",
-            yearLevel = account?.yearLevel ?: ""
+            yearLevel = account?.yearLevel ?: "",
+            photoPath = account?.photoPath ?: ""
         )
     }
 
@@ -145,6 +172,11 @@ object AuthRepository {
         currentUserName = account.name
     }
 
+    /** Remembers the profile photo file of the logged-in person (used in Part 4). */
+    fun setPhotoPath(path: String) {
+        accounts[currentUserEmail]?.photoPath = path
+    }
+
     // ---- Saving and loading (used by AppStorage) ----
 
     fun exportJson(): String {
@@ -160,6 +192,7 @@ object AuthRepository {
                     .put("school", a.school)
                     .put("course", a.course)
                     .put("yearLevel", a.yearLevel)
+                    .put("photoPath", a.photoPath)
             )
         }
         return JSONObject()
@@ -181,7 +214,8 @@ object AuthRepository {
                 studentId = o.optString("studentId", ""),
                 school = o.optString("school", ""),
                 course = o.optString("course", ""),
-                yearLevel = o.optString("yearLevel", "")
+                yearLevel = o.optString("yearLevel", ""),
+                photoPath = o.optString("photoPath", "")
             )
         }
         val current = root.optString("current", "")

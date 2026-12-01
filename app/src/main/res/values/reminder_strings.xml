@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rem_channel_sound">Class reminders (sound)</string>
+    <string name="rem_channel_vibrate">Class reminders (vibrate)</string>
+    <string name="rem_channel_silent">Class reminders (silent)</string>
+    <string name="rem_class_title">%1$s starts in %2$d min</string>
+    <string name="rem_class_title_now">%1$s is starting now</string>
+    <string name="rem_class_message">Room %1$s · %2$s</string>
+    <string name="rem_summary_title">Today: %1$d classes</string>
+    <string name="rem_summary_message">First class: %1$s at %2$s.</string>
+    <string name="rem_test_title">Test reminder</string>
+    <string name="rem_test_message">Reminders are working on this phone.</string>
+    <string name="rem_test_button">Send a test reminder</string>
+    <string name="rem_test_desc">Check that alerts show up on this phone.</string>
+    <string name="rem_permission_denied">Notifications are blocked. Turn them on in your phone settings.</string>
+</resources>

@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
 import com.example.classschedulereminderapplication.data.AuthRepository
 import com.example.classschedulereminderapplication.ui.components.AppIcons
+import com.example.classschedulereminderapplication.ui.components.Avatar
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
 
@@ -113,19 +114,12 @@ fun ProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(24.dp))
-            Box(
-                modifier = Modifier
-                    .size(96.dp)
-                    .clip(CircleShape)
-                    .background(colors.primaryContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = name.first().uppercase(),
-                    style = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.SemiBold),
-                    color = colors.primary
-                )
-            }
+            Avatar(
+                name = name,
+                photoPath = profile.photoPath,
+                size = 96.dp,
+                fontSize = 36.sp
+            )
             Spacer(modifier = Modifier.height(20.dp))
             Text(
                 text = name,
@@ -159,7 +153,7 @@ fun ProfileScreen(
                     stringResource(R.string.profile_course)
                 )
                 InfoCard(
-                    AppIcons.CalendarDays, profile.yearLevel.ifBlank { notSet },
+                    AppIcons.CalendarDays, com.example.classschedulereminderapplication.data.YearLevels.display(profile.yearLevel, androidx.compose.ui.res.stringArrayResource(R.array.edit_profile_year_levels).toList()).ifBlank { notSet },
                     stringResource(R.string.profile_year)
                 )
             }

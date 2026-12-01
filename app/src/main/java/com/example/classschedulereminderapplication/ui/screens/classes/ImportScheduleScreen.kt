@@ -282,7 +282,7 @@ fun ImportScheduleScreen(
                                     endMinutes = p.end,
                                     room = p.room,
                                     color = p.color,
-                                    instructor = p.instructor.ifBlank { null }
+                                    instructor = p.instructor.ifBlank { null }, reminderMinutes = com.example.classschedulereminderapplication.data.AppSettings.defaultReminderMinutes
                                 )
                             )
                             added += 1

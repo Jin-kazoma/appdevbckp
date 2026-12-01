@@ -9,15 +9,21 @@ import org.json.JSONObject
 
 /**
  * Saves the app's data on the phone and loads it again when the app opens.
+ * Classes and notifications are kept separately for every account.
  * load() runs when the app starts, save() runs whenever the app goes to the background.
  */
 object AppStorage {
     private const val PREFS = "class_schedule_reminder"
 
-    /** true: a brand-new install starts with the sample classes (good for demos). false: starts empty. */
-    private const val START_WITH_SAMPLE_CLASSES = true
+    /** The demo account starts with sample classes. Every other account starts empty. */
+    const val DEMO_EMAIL = "student@uni.edu"
 
     private var loaded = false
+    private var activeEmail = ""
+    private var appContext: Context? = null
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun colorOf(name: String): SubjectColor =
         SubjectColor.values().firstOrNull { it.name == name } ?: SubjectColor.Indigo
@@ -27,17 +33,19 @@ object AppStorage {
     fun load(context: Context) {
         if (loaded) return
         loaded = true
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        appContext = context.applicationContext
+        val prefs = prefs(context)
 
         runCatching { prefs.getString("auth", null)?.let { AuthRepository.importJson(it) } }
+        activeEmail = AuthRepository.currentUserEmail
+
         runCatching {
             prefs.getString("theme", null)?.let { saved ->
                 ThemeMode.values().firstOrNull { it.name == saved }?.let { ThemeSettings.mode = it }
             }
         }
         runCatching { loadSettings(prefs) }
-        runCatching { loadClasses(prefs) }
-        runCatching { loadNotifications(prefs) }
+        runCatching { loadUserData(prefs, activeEmail) }
     }
 
     private fun loadSettings(prefs: SharedPreferences) {
@@ -62,16 +70,37 @@ object AppStorage {
         }
     }
 
-    private fun loadClasses(prefs: SharedPreferences) {
-        val list = SampleClasses.weekClasses
-        val saved = prefs.getString("classes", null)
-        if (saved == null) {
-            // First launch ever
-            if (!START_WITH_SAMPLE_CLASSES) list.clear()
-            return
+    /** Puts the classes and notifications of this account into memory. */
+    private fun loadUserData(prefs: SharedPreferences, email: String) {
+        val classes = SampleClasses.weekClasses
+        val notifications = NotificationRepository.items
+        classes.clear()
+        notifications.clear()
+        if (email.isEmpty()) return
+
+        val isDemo = email == DEMO_EMAIL
+
+        // "classes" and "notifications" (no email) are the old, shared keys from the earlier version
+        val savedClasses = prefs.getString("classes_$email", null)
+            ?: if (isDemo) prefs.getString("classes", null) else null
+        if (savedClasses != null) {
+            parseClasses(savedClasses, classes)
+        } else if (isDemo) {
+            classes.addAll(SampleClasses.demoClasses())
         }
-        val array = JSONArray(saved)
-        list.clear()
+
+        val savedNotifications = prefs.getString("notifications_$email", null)
+            ?: if (isDemo) prefs.getString("notifications", null) else null
+        if (savedNotifications != null) {
+            parseNotifications(savedNotifications, notifications)
+        } else if (isDemo) {
+            notifications.addAll(NotificationRepository.demoItems())
+        }
+        NotificationRepository.refreshLabels()
+    }
+
+    private fun parseClasses(json: String, list: MutableList<ClassItem>) {
+        val array = JSONArray(json)
         for (i in 0 until array.length()) {
             val o = array.getJSONObject(i)
             list.add(
@@ -92,14 +121,11 @@ object AppStorage {
         }
     }
 
-    private fun loadNotifications(prefs: SharedPreferences) {
-        val saved = prefs.getString("notifications", null) ?: return
-        val array = JSONArray(saved)
-        val items = NotificationRepository.items
-        items.clear()
+    private fun parseNotifications(json: String, list: MutableList<AppNotification>) {
+        val array = JSONArray(json)
         for (i in 0 until array.length()) {
             val o = array.getJSONObject(i)
-            items.add(
+            list.add(
                 AppNotification(
                     id = o.getInt("id"),
                     title = o.getString("title"),
@@ -108,7 +134,8 @@ object AppStorage {
                     section = NotificationSection.values()
                         .firstOrNull { it.name == o.getString("section") } ?: NotificationSection.Earlier,
                     color = colorOf(o.getString("color")),
-                    unread = o.getBoolean("unread")
+                    unread = o.getBoolean("unread"),
+                    createdAt = o.optLong("createdAt", 0L)
                 )
             )
         }
@@ -117,7 +144,8 @@ object AppStorage {
     // ------------------------------------------------------------------ save
 
     fun save(context: Context) {
-        val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        if (!loaded) return   // never overwrite saved data with an empty, not-yet-loaded state
+        val editor = prefs(context).edit()
 
         editor.putString("auth", AuthRepository.exportJson())
         editor.putString("theme", ThemeSettings.mode.name)
@@ -129,6 +157,16 @@ object AppStorage {
         editor.putBoolean("dailySummary", AppSettings.dailySummary)
         editor.putInt("summaryMinutes", AppSettings.summaryMinutes)
         editor.putString("summaryDays", AppSettings.summaryDays.joinToString(","))
+
+        saveUserData(editor, activeEmail)
+        editor.apply()
+
+        // Rebuild the class reminders from the data that was just saved
+        ReminderScheduler.rescheduleAll(context)
+    }
+
+    private fun saveUserData(editor: SharedPreferences.Editor, email: String) {
+        if (email.isEmpty()) return
 
         val classes = JSONArray()
         SampleClasses.weekClasses.forEach { c ->
@@ -147,7 +185,7 @@ object AppStorage {
                     .put("reminder", c.reminderMinutes ?: JSONObject.NULL)
             )
         }
-        editor.putString("classes", classes.toString())
+        editor.putString("classes_$email", classes.toString())
 
         val notifications = JSONArray()
         NotificationRepository.items.forEach { n ->
@@ -160,10 +198,27 @@ object AppStorage {
                     .put("section", n.section.name)
                     .put("color", n.color.name)
                     .put("unread", n.unread)
+                    .put("createdAt", n.createdAt)
             )
         }
-        editor.putString("notifications", notifications.toString())
+        editor.putString("notifications_$email", notifications.toString())
+    }
 
+    // ------------------------------------------------------------------ changing account
+
+    /** Called by AuthRepository when someone logs in, signs up or logs out. */
+    fun onUserChanged(newEmail: String) {
+        val context = appContext ?: return
+        if (!loaded) return
+
+        val prefs = prefs(context)
+        val editor = prefs.edit()
+        saveUserData(editor, activeEmail)                       // keep the previous person's data
+        editor.putString("auth", AuthRepository.exportJson())
         editor.apply()
+
+        activeEmail = newEmail
+        runCatching { loadUserData(prefs, newEmail) }           // bring in the new person's data
+        ReminderScheduler.rescheduleAll(context)
     }
 }

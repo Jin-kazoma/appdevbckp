@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedule_title">Horario</string>
+    <string name="schedule_list">Lista</string>
+    <string name="schedule_timetable">Calendario</string>
+    <string name="schedule_today">Hoy</string>
+    <string name="schedule_legend_lecture">Clase</string>
+    <string name="schedule_legend_lab">Laboratorio</string>
+    <string name="schedule_legend_seminar">Seminario</string>
+    <string name="add_class_title">Agregar clase</string>
+    <string name="add_class_import">Importar desde archivo</string>
+    <string name="add_class_subject">Materia</string>
+    <string name="add_class_subject_hint">p. ej. Matemáticas 101</string>
+    <string name="add_class_day">Día</string>
+    <string name="add_class_day_hint">Selecciona el día</string>
+    <string name="add_class_start">Hora de inicio</string>
+    <string name="add_class_end">Hora de fin</string>
+    <string name="add_class_room">Aula</string>
+    <string name="add_class_room_hint">N.º de aula</string>
+    <string name="add_class_instructor">Profesor</string>
+    <string name="add_class_instructor_hint">Nombre</string>
+    <string name="add_class_color">Color de la materia</string>
+    <string name="add_class_reminder">Recordatorio</string>
+    <string name="add_class_reminder_hint">Avisarme antes de la clase</string>
+    <string name="add_class_reminder_time">Hora del recordatorio</string>
+    <string name="add_class_notes">Notas</string>
+    <string name="add_class_notes_hint">Agrega materiales o notas de preparación</string>
+    <string name="add_class_save">Guardar clase</string>
+    <string name="add_class_error_required">Completa los campos resaltados</string>
+    <string name="add_class_error_time">La hora de fin debe ser posterior a la de inicio</string>
+    <string name="add_class_conflict_title">Conflicto de horario</string>
+    <string name="add_class_conflict_message">Se superpone con %1$s. ¿Guardar de todos modos?</string>
+    <string name="add_class_conflict_edit">Editar hora</string>
+    <string name="add_class_conflict_save">Guardar igualmente</string>
+    <string name="class_details_label">Detalles de la clase</string>
+    <string name="class_details_day">Día</string>
+    <string name="class_details_time">Hora</string>
+    <string name="class_details_room">Aula</string>
+    <string name="class_details_instructor">Profesor</string>
+    <string name="class_details_reminder">Recordatorio</string>
+    <string name="class_details_notes">Notas</string>
+    <string name="class_details_every_day">Cada %1$s</string>
+    <string name="class_details_no_reminder">Sin recordatorio</string>
+    <string name="class_details_reminder_hour">1 hora antes</string>
+    <string name="class_details_reminder_minutes">%1$d minutos antes</string>
+    <string name="class_details_edit">Editar</string>
+    <string name="class_details_delete">Eliminar</string>
+    <string name="class_details_delete_title">¿Eliminar %1$s?</string>
+    <string name="class_details_delete_message">Esta clase y sus recordatorios se quitarán de tu horario.</string>
+    <string name="class_details_cancel">Cancelar</string>
+    <string name="class_not_found">Esta clase ya no existe.</string>
+    <string name="edit_class_title">Editar clase</string>
+    <string name="edit_class_save">Actualizar clase</string>
+    <string name="notifications_title">Notificaciones</string>
+    <string name="notifications_settings">Ajustes de recordatorios</string>
+    <string name="notifications_today">HOY</string>
+    <string name="notifications_earlier">ANTERIORES</string>
+    <string name="notifications_empty_title">Aún no hay notificaciones</string>
+    <string name="notifications_empty_message">Aquí aparecerán los recordatorios de clase y los cambios de horario.</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_account">CUENTA</string>
+    <string name="settings_preferences">PREFERENCIAS</string>
+    <string name="settings_support">SOPORTE</string>
+    <string name="settings_profile">Perfil</string>
+    <string name="settings_change_password">Cambiar contraseña</string>
+    <string name="settings_reminder">Ajustes de recordatorios</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_help">Ayuda y preguntas frecuentes</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_log_out">Cerrar sesión</string>
+    <string name="logout_title">¿Cerrar sesión?</string>
+    <string name="logout_message">Puedes volver a iniciar sesión cuando quieras para ver tu horario y recordatorios.</string>
+    <string name="logout_cancel">Cancelar</string>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_edit">Editar perfil</string>
+    <string name="profile_student_id">ID de estudiante</string>
+    <string name="profile_school">Escuela/Universidad</string>
+    <string name="profile_course">Carrera/Programa</string>
+    <string name="profile_year">Año</string>
+    <string name="profile_not_set">Sin definir</string>
+    <string name="edit_profile_title">Editar perfil</string>
+    <string name="edit_profile_change_photo">Cambiar foto</string>
+    <string name="edit_profile_photo_later">La carga de fotos se agregará más adelante</string>
+    <string name="edit_profile_name">Nombre completo</string>
+    <string name="edit_profile_name_hint">Tu nombre completo</string>
+    <string name="edit_profile_name_required">Escribe tu nombre</string>
+    <string name="edit_profile_email">Correo electrónico</string>
+    <string name="edit_profile_student_id">ID de estudiante</string>
+    <string name="edit_profile_student_id_hint">p. ej. 242014</string>
+    <string name="edit_profile_school">Escuela</string>
+    <string name="edit_profile_school_hint">Tu escuela o universidad</string>
+    <string name="edit_profile_course">Carrera</string>
+    <string name="edit_profile_course_hint">Tu carrera o programa</string>
+    <string name="edit_profile_year">Año</string>
+    <string name="edit_profile_year_hint">Selecciona tu año</string>
+    <string name="edit_profile_save">Guardar cambios</string>
+    <string name="change_password_title">Cambiar contraseña</string>
+    <string name="change_password_intro">Elige una nueva contraseña para mantener tu cuenta segura.</string>
+    <string name="change_password_current">Contraseña actual</string>
+    <string name="change_password_current_hint">Escribe tu contraseña actual</string>
+    <string name="change_password_new">Nueva contraseña</string>
+    <string name="change_password_new_hint">Escribe la nueva contraseña</string>
+    <string name="change_password_confirm">Confirmar nueva contraseña</string>
+    <string name="change_password_confirm_hint">Vuelve a escribir la nueva contraseña</string>
+    <string name="change_password_rule">Usa al menos 8 caracteres.</string>
+    <string name="change_password_update">Actualizar contraseña</string>
+    <string name="change_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="change_password_wrong_current">La contraseña actual es incorrecta</string>
+    <string name="change_password_same">La nueva contraseña debe ser distinta de la actual</string>
+    <string name="change_password_missing">Completa todos los campos</string>
+    <string name="change_password_done_title">Contraseña actualizada</string>
+    <string name="change_password_done_message">Tu contraseña se cambió correctamente.</string>
+    <string name="change_password_done_note">Usa tu nueva contraseña la próxima vez que inicies sesión.</string>
+    <string name="change_password_back">Volver a Ajustes</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_intro">Elige cómo se ve tu app.</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_light_desc">Un aspecto luminoso y limpio</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_dark_desc">Más cómodo con poca luz</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_system_desc">Igual que los ajustes del dispositivo</string>
+    <string name="lang_title">Idioma</string>
+    <string name="lang_intro">Elige el idioma de la app.</string>
+    <string name="rs_title">Ajustes de recordatorios</string>
+    <string name="rs_class_notifications">Notificaciones de clase</string>
+    <string name="rs_class_notifications_desc">Recibe un aviso antes de cada clase</string>
+    <string name="rs_default_reminder">Recordatorio predeterminado</string>
+    <string name="rs_minutes_before">%1$d minutos antes</string>
+    <string name="rs_hour_before">1 hora antes</string>
+    <string name="rs_alert_style">Tipo de alerta</string>
+    <string name="rs_sound">Sonido</string>
+    <string name="rs_vibrate">Vibrar</string>
+    <string name="rs_silent">Silencio</string>
+    <string name="rs_daily_summary">Resumen diario</string>
+    <string name="rs_daily_summary_desc">Un resumen matutino de las clases de hoy</string>
+    <string name="rs_summary_time">Hora del resumen</string>
+    <string name="rs_override_note">Puedes cambiar esto en cada clase.</string>
+    <string name="home_empty_title">Aún no hay clases</string>
+    <string name="home_empty_message">Crea tu horario y recibe un recordatorio antes de cada clase.</string>
+    <string name="home_empty_add">Agrega tu primera clase</string>
+    <string name="home_empty_import">Importar desde archivo</string>
+    <string name="imp_title">Importar horario</string>
+    <string name="imp_review_title">Revisar clases</string>
+    <string name="imp_intro">Sube una foto o PDF de tu horario y crearemos tus clases.</string>
+    <string name="imp_take_photo">Tomar una foto</string>
+    <string name="imp_take_photo_desc">Captura tu horario impreso</string>
+    <string name="imp_gallery">Elegir de la galería</string>
+    <string name="imp_gallery_desc">Selecciona una foto de tu dispositivo</string>
+    <string name="imp_pdf">Subir PDF</string>
+    <string name="imp_pdf_desc">Elige un documento de horario</string>
+    <string name="imp_supported">Admitido: JPG, PNG, PDF</string>
+    <string name="imp_reading">Leyendo tu horario...</string>
+    <string name="imp_reading_hint">Buscando materias, horas y aulas</string>
+    <string name="imp_file_info">%1$s · 1 página</string>
+    <string name="imp_cancel">Cancelar</string>
+    <string name="imp_found">Encontramos %1$d clases. Revisa los detalles antes de guardar.</string>
+    <string name="imp_check_time">Revisar hora</string>
+    <string name="imp_save">Guardar %1$d clases</string>
+    <string name="imp_edit_title">Editar clase</string>
+    <string name="imp_field_name">Nombre de la clase</string>
+    <string name="imp_field_room">Aula</string>
+    <string name="imp_field_instructor">Profesor</string>
+    <string name="imp_start">Inicio</string>
+    <string name="imp_end">Fin</string>
+    <string name="imp_save_edit">Guardar</string>
+    <string name="imp_failed_title">No pudimos leer este archivo</string>
+    <string name="imp_failed_hint">Usa una foto clara y bien iluminada</string>
+    <string name="imp_try_again">Intentar de nuevo</string>
+    <string name="imp_add_manually">Agregar manualmente</string>
+    <string name="imp_success_title">%1$d clases agregadas</string>
+    <string name="imp_success_hint">Tu horario está listo. Ya estás preparado para la semana.</string>
+    <string name="imp_view_schedule">Ver horario</string>
+    <string name="faq_title">Ayuda y preguntas frecuentes</string>
+    <string name="faq_intro">Respuestas rápidas a preguntas comunes.</string>
+    <string name="faq_q1">¿Cómo agrego una clase?</string>
+    <string name="faq_a1">Toca el botón + en Inicio u Horario, completa los datos de la clase y toca Guardar.</string>
+    <string name="faq_q2">¿Cómo importo mi horario?</string>
+    <string name="faq_a2">Abre Agregar clase y elige Importar, o toca Importar desde archivo en la pantalla de inicio vacía. Elige una foto o PDF, revisa las clases encontradas y guárdalas.</string>
+    <string name="faq_q3">¿Cómo funcionan los recordatorios?</string>
+    <string name="faq_a3">Elige el tiempo y el tipo de alerta predeterminados en Ajustes, en Ajustes de recordatorios. También puedes poner un recordatorio distinto para cada clase.</string>
+    <string name="faq_q4">¿Cómo edito o elimino una clase?</string>
+    <string name="faq_a4">Toca una clase en Inicio u Horario para abrir sus detalles. Desde ahí puedes editarla o eliminarla.</string>
+    <string name="faq_q5">¿Cómo cambio mi contraseña?</string>
+    <string name="faq_a5">Ve a Ajustes y luego a Cambiar contraseña. Escribe tu contraseña actual y elige una nueva.</string>
+    <string name="faq_q6">¿Cómo activo el modo oscuro?</string>
+    <string name="faq_a6">Ve a Ajustes y luego a Tema. Elige Claro, Oscuro o Sistema para que coincida con tu teléfono.</string>
+    <string name="app_about_title">Acerca de</string>
+    <string name="app_about_tagline">Nunca más te pierdas una clase.</string>
+    <string name="app_about_description">Class Schedule Reminder ayuda a los estudiantes a tener sus clases semanales en un solo lugar y a recibir un recordatorio amable antes de cada una.</string>
+    <string name="app_about_version_label">Versión</string>
+    <string name="app_about_built_label">Creado con</string>
+    <string name="home_starts_in">Empieza en %1$d min</string>
+    <string name="home_greeting_morning">Buenos días, %1$s</string>
+    <string name="home_greeting_afternoon">Buenas tardes, %1$s</string>
+    <string name="home_greeting_evening">Buenas noches, %1$s</string>
+    <string name="home_next_class">Próxima clase</string>
+    <string name="home_todays_classes">Clases de hoy</string>
+    <string name="home_view_schedule">Ver horario</string>
+    <string name="home_notifications">Notificaciones</string>
+    <string name="home_add_class">Agregar clase</string>
+    <string name="back">Atrás</string>
+    <string name="home_starts_in_hours">Empieza en %1$d h %2$d min</string>
+    <string name="home_in_progress">En curso</string>
+    <string name="home_next_tomorrow">Mañana · %1$s</string>
+    <string name="home_next_later">%1$s · %2$s</string>
+    <string name="home_no_classes_today">Hoy no hay clases</string>
+    <string name="rem_channel_sound">Recordatorios de clase (sonido)</string>
+    <string name="rem_channel_vibrate">Recordatorios de clase (vibración)</string>
+    <string name="rem_channel_silent">Recordatorios de clase (silencio)</string>
+    <string name="rem_class_title">%1$s empieza en %2$d min</string>
+    <string name="rem_class_title_now">%1$s empieza ahora</string>
+    <string name="rem_class_message">Aula %1$s · %2$s</string>
+    <string name="rem_summary_title">Hoy: %1$d clases</string>
+    <string name="rem_summary_message">Primera clase: %1$s a las %2$s.</string>
+    <string name="rem_test_title">Recordatorio de prueba</string>
+    <string name="rem_test_message">Los recordatorios funcionan en este teléfono.</string>
+    <string name="rem_test_button">Enviar un recordatorio de prueba</string>
+    <string name="rem_test_desc">Comprueba que las alertas aparecen en este teléfono.</string>
+    <string name="rem_permission_denied">Las notificaciones están bloqueadas. Actívalas en los ajustes del teléfono.</string>
+    <string name="edit_profile_photo_failed">No se pudo usar esa imagen. Prueba con otra.</string>
+    <string name="edit_profile_remove_photo">Quitar foto</string>
+    <string name="fpw_title">¿Olvidaste tu contraseña?</string>
+    <string name="fpw_message">Escribe el correo de tu cuenta. Te enviaremos una contraseña temporal.</string>
+    <string name="fpw_email">Correo electrónico</string>
+    <string name="fpw_email_hint">tu\@ejemplo.com</string>
+    <string name="fpw_send">Enviar contraseña temporal</string>
+    <string name="fpw_sending">Enviando…</string>
+    <string name="fpw_back_to_login">Volver a iniciar sesión</string>
+    <string name="fpw_sent_title">Revisa tu correo</string>
+    <string name="fpw_sent_message">Enviamos una contraseña temporal a %1$s. Inicia sesión con ella y cámbiala en Ajustes → Cambiar contraseña. Si no la encuentras, revisa la carpeta de spam.</string>
+    <string name="fpw_error_invalid">Escribe un correo electrónico válido.</string>
+    <string name="fpw_error_no_account">Ninguna cuenta usa este correo.</string>
+    <string name="fpw_error_demo">La cuenta de demostración no se puede restablecer.</string>
+    <string name="fpw_error_not_configured">El envío de correos aún no está configurado en esta app.</string>
+    <string name="fpw_error_failed">No pudimos enviar el correo. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="fpw_mail_subject">Tu contraseña temporal</string>
+    <string name="fpw_mail_body">Hola,\n\nTu contraseña temporal para Class Schedule Reminder es:\n\n%1$s\n\nInicia sesión con ella y cámbiala en Ajustes > Cambiar contraseña.\n\nSi no lo solicitaste, puedes ignorar este correo.</string>
+    <string name="lang_coming_soon">Próximamente</string>
+    <string-array name="schedule_day_names">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <string-array name="schedule_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="add_class_reminder_options">
+        <item>5 minutos antes</item>
+        <item>10 minutos antes</item>
+        <item>15 minutos antes</item>
+        <item>30 minutos antes</item>
+        <item>1 hora antes</item>
+    </string-array>
+    <string-array name="edit_profile_year_levels">
+        <item>1.er año</item>
+        <item>2.º año</item>
+        <item>3.er año</item>
+        <item>4.º año</item>
+        <item>5.º año</item>
+    </string-array>
+</resources>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedule_title">Iskedyul</string>
+    <string name="schedule_list">Listahan</string>
+    <string name="schedule_timetable">Timetable</string>
+    <string name="schedule_today">Ngayon</string>
+    <string name="schedule_legend_lecture">Lektyur</string>
+    <string name="schedule_legend_lab">Lab</string>
+    <string name="schedule_legend_seminar">Seminar</string>
+    <string name="add_class_title">Magdagdag ng Klase</string>
+    <string name="add_class_import">I-import mula sa file</string>
+    <string name="add_class_subject">Asignatura</string>
+    <string name="add_class_subject_hint">hal. Math 101</string>
+    <string name="add_class_day">Araw</string>
+    <string name="add_class_day_hint">Pumili ng araw</string>
+    <string name="add_class_start">Oras ng simula</string>
+    <string name="add_class_end">Oras ng pagtatapos</string>
+    <string name="add_class_room">Silid</string>
+    <string name="add_class_room_hint">Blg. ng silid</string>
+    <string name="add_class_instructor">Guro</string>
+    <string name="add_class_instructor_hint">Pangalan</string>
+    <string name="add_class_color">Kulay ng asignatura</string>
+    <string name="add_class_reminder">Paalala</string>
+    <string name="add_class_reminder_hint">Abisuhan ako bago magklase</string>
+    <string name="add_class_reminder_time">Oras ng paalala</string>
+    <string name="add_class_notes">Mga tala</string>
+    <string name="add_class_notes_hint">Magdagdag ng materyales o tala sa paghahanda</string>
+    <string name="add_class_save">I-save ang Klase</string>
+    <string name="add_class_error_required">Pakipunan ang mga naka-highlight na field</string>
+    <string name="add_class_error_time">Dapat mas huli ang oras ng pagtatapos kaysa sa simula</string>
+    <string name="add_class_conflict_title">Salungat na Iskedyul</string>
+    <string name="add_class_conflict_message">Nagsasapawan ito sa %1$s. I-save pa rin?</string>
+    <string name="add_class_conflict_edit">I-edit ang Oras</string>
+    <string name="add_class_conflict_save">I-save Pa Rin</string>
+    <string name="class_details_label">Detalye ng klase</string>
+    <string name="class_details_day">Araw</string>
+    <string name="class_details_time">Oras</string>
+    <string name="class_details_room">Silid</string>
+    <string name="class_details_instructor">Guro</string>
+    <string name="class_details_reminder">Paalala</string>
+    <string name="class_details_notes">Mga tala</string>
+    <string name="class_details_every_day">Tuwing %1$s</string>
+    <string name="class_details_no_reminder">Walang paalala</string>
+    <string name="class_details_reminder_hour">1 oras bago</string>
+    <string name="class_details_reminder_minutes">%1$d minuto bago</string>
+    <string name="class_details_edit">I-edit</string>
+    <string name="class_details_delete">Burahin</string>
+    <string name="class_details_delete_title">Burahin ang %1$s?</string>
+    <string name="class_details_delete_message">Aalisin sa iyong iskedyul ang klaseng ito at ang mga paalala nito.</string>
+    <string name="class_details_cancel">Kanselahin</string>
+    <string name="class_not_found">Wala na ang klaseng ito.</string>
+    <string name="edit_class_title">I-edit ang Klase</string>
+    <string name="edit_class_save">I-update ang Klase</string>
+    <string name="notifications_title">Mga Abiso</string>
+    <string name="notifications_settings">Mga setting ng paalala</string>
+    <string name="notifications_today">NGAYON</string>
+    <string name="notifications_earlier">NAKARAAN</string>
+    <string name="notifications_empty_title">Wala pang abiso</string>
+    <string name="notifications_empty_message">Dito lalabas ang mga paalala sa klase at mga pagbabago sa iskedyul.</string>
+    <string name="settings_title">Mga Setting</string>
+    <string name="settings_account">ACCOUNT</string>
+    <string name="settings_preferences">MGA PREFERENCE</string>
+    <string name="settings_support">SUPORTA</string>
+    <string name="settings_profile">Profile</string>
+    <string name="settings_change_password">Palitan ang Password</string>
+    <string name="settings_reminder">Mga Setting ng Paalala</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Wika</string>
+    <string name="settings_help">Tulong at FAQ</string>
+    <string name="settings_about">Tungkol sa App</string>
+    <string name="settings_log_out">Mag-log Out</string>
+    <string name="logout_title">Mag-log out sa iyong account?</string>
+    <string name="logout_message">Maaari kang mag-log in muli anumang oras para makita ang iyong iskedyul at mga paalala.</string>
+    <string name="logout_cancel">Kanselahin</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">I-edit ang profile</string>
+    <string name="profile_student_id">Student ID</string>
+    <string name="profile_school">Paaralan/Unibersidad</string>
+    <string name="profile_course">Kurso/Programa</string>
+    <string name="profile_year">Antas</string>
+    <string name="profile_not_set">Hindi pa naitakda</string>
+    <string name="edit_profile_title">I-edit ang Profile</string>
+    <string name="edit_profile_change_photo">Palitan ang larawan</string>
+    <string name="edit_profile_photo_later">Idadagdag sa susunod ang pag-upload ng larawan</string>
+    <string name="edit_profile_name">Buong Pangalan</string>
+    <string name="edit_profile_name_hint">Ang iyong buong pangalan</string>
+    <string name="edit_profile_name_required">Pakilagay ang iyong pangalan</string>
+    <string name="edit_profile_email">Email</string>
+    <string name="edit_profile_student_id">Student ID</string>
+    <string name="edit_profile_student_id_hint">hal. 242014</string>
+    <string name="edit_profile_school">Paaralan</string>
+    <string name="edit_profile_school_hint">Ang iyong paaralan o unibersidad</string>
+    <string name="edit_profile_course">Kurso</string>
+    <string name="edit_profile_course_hint">Ang iyong kurso o programa</string>
+    <string name="edit_profile_year">Antas</string>
+    <string name="edit_profile_year_hint">Piliin ang antas</string>
+    <string name="edit_profile_save">I-save ang mga Pagbabago</string>
+    <string name="change_password_title">Palitan ang Password</string>
+    <string name="change_password_intro">Pumili ng bagong password para manatiling ligtas ang iyong account.</string>
+    <string name="change_password_current">Kasalukuyang Password</string>
+    <string name="change_password_current_hint">Ilagay ang kasalukuyang password</string>
+    <string name="change_password_new">Bagong Password</string>
+    <string name="change_password_new_hint">Ilagay ang bagong password</string>
+    <string name="change_password_confirm">Kumpirmahin ang Bagong Password</string>
+    <string name="change_password_confirm_hint">Ilagay muli ang bagong password</string>
+    <string name="change_password_rule">Gumamit ng hindi bababa sa 8 character.</string>
+    <string name="change_password_update">I-update ang Password</string>
+    <string name="change_password_mismatch">Hindi magkatugma ang mga password</string>
+    <string name="change_password_wrong_current">Mali ang kasalukuyang password</string>
+    <string name="change_password_same">Dapat iba ang bagong password sa kasalukuyan</string>
+    <string name="change_password_missing">Pakipunan ang lahat ng field</string>
+    <string name="change_password_done_title">Na-update ang password</string>
+    <string name="change_password_done_message">Matagumpay na napalitan ang iyong password.</string>
+    <string name="change_password_done_note">Gamitin ang bago mong password sa susunod na pag-log in.</string>
+    <string name="change_password_back">Bumalik sa Mga Setting</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_intro">Piliin kung paano mukhang ang iyong app.</string>
+    <string name="theme_light">Maliwanag</string>
+    <string name="theme_light_desc">Maliwanag at malinis na itsura</string>
+    <string name="theme_dark">Madilim</string>
+    <string name="theme_dark_desc">Banayad sa mata kapag madilim</string>
+    <string name="theme_system">System</string>
+    <string name="theme_system_desc">Sundin ang setting ng iyong device</string>
+    <string name="lang_title">Wika</string>
+    <string name="lang_intro">Piliin ang gusto mong wika ng app.</string>
+    <string name="rs_title">Mga Setting ng Paalala</string>
+    <string name="rs_class_notifications">Mga abiso sa klase</string>
+    <string name="rs_class_notifications_desc">Makatanggap ng abiso bago ang bawat klase</string>
+    <string name="rs_default_reminder">Default na paalala</string>
+    <string name="rs_minutes_before">%1$d minuto bago</string>
+    <string name="rs_hour_before">1 oras bago</string>
+    <string name="rs_alert_style">Uri ng alerto</string>
+    <string name="rs_sound">Tunog</string>
+    <string name="rs_vibrate">Vibrate</string>
+    <string name="rs_silent">Tahimik</string>
+    <string name="rs_daily_summary">Pang-araw-araw na buod</string>
+    <string name="rs_daily_summary_desc">Buod tuwing umaga ng mga klase ngayong araw</string>
+    <string name="rs_summary_time">Oras ng buod</string>
+    <string name="rs_override_note">Maaari mo itong baguhin sa bawat klase.</string>
+    <string name="home_empty_title">Wala pang klase</string>
+    <string name="home_empty_message">Buuin ang iyong iskedyul at makatanggap ng paalala bago ang bawat klase.</string>
+    <string name="home_empty_add">Idagdag ang una mong klase</string>
+    <string name="home_empty_import">I-import mula sa file</string>
+    <string name="imp_title">I-import ang Iskedyul</string>
+    <string name="imp_review_title">Suriin ang mga Klase</string>
+    <string name="imp_intro">Mag-upload ng larawan o PDF ng iyong iskedyul at gagawa kami ng iyong mga klase.</string>
+    <string name="imp_take_photo">Kumuha ng larawan</string>
+    <string name="imp_take_photo_desc">Kunan ang iyong naka-print na iskedyul</string>
+    <string name="imp_gallery">Pumili mula sa gallery</string>
+    <string name="imp_gallery_desc">Pumili ng larawan sa iyong device</string>
+    <string name="imp_pdf">Mag-upload ng PDF</string>
+    <string name="imp_pdf_desc">Pumili ng dokumento ng iskedyul</string>
+    <string name="imp_supported">Sinusuportahan: JPG, PNG, PDF</string>
+    <string name="imp_reading">Binabasa ang iyong iskedyul...</string>
+    <string name="imp_reading_hint">Hinahanap ang mga asignatura, oras at silid</string>
+    <string name="imp_file_info">%1$s · 1 pahina</string>
+    <string name="imp_cancel">Kanselahin</string>
+    <string name="imp_found">Nakakita kami ng %1$d klase. Suriin ang mga detalye bago i-save.</string>
+    <string name="imp_check_time">Suriin ang oras</string>
+    <string name="imp_save">I-save ang %1$d Klase</string>
+    <string name="imp_edit_title">I-edit ang klase</string>
+    <string name="imp_field_name">Pangalan ng klase</string>
+    <string name="imp_field_room">Silid</string>
+    <string name="imp_field_instructor">Guro</string>
+    <string name="imp_start">Simula</string>
+    <string name="imp_end">Katapusan</string>
+    <string name="imp_save_edit">I-save</string>
+    <string name="imp_failed_title">Hindi namin mabasa ang file na ito</string>
+    <string name="imp_failed_hint">Gumamit ng malinaw at maliwanag na larawan</string>
+    <string name="imp_try_again">Subukan Muli</string>
+    <string name="imp_add_manually">Magdagdag Nang Mano-mano</string>
+    <string name="imp_success_title">%1$d klase ang naidagdag</string>
+    <string name="imp_success_hint">Handa na ang iyong iskedyul. Handa ka na para sa linggo.</string>
+    <string name="imp_view_schedule">Tingnan ang Iskedyul</string>
+    <string name="faq_title">Tulong at FAQ</string>
+    <string name="faq_intro">Mabilis na sagot sa mga karaniwang tanong.</string>
+    <string name="faq_q1">Paano magdagdag ng klase?</string>
+    <string name="faq_a1">I-tap ang + na button sa Home o Iskedyul, punan ang mga detalye ng klase, at i-tap ang I-save.</string>
+    <string name="faq_q2">Paano i-import ang aking iskedyul?</string>
+    <string name="faq_a2">Buksan ang Magdagdag ng Klase at piliin ang I-import, o i-tap ang I-import mula sa file sa walang lamang Home. Pumili ng larawan o PDF, suriin ang mga nakitang klase, at i-save ang mga ito.</string>
+    <string name="faq_q3">Paano gumagana ang mga paalala?</string>
+    <string name="faq_a3">Piliin ang default na oras ng paalala at uri ng alerto sa Mga Setting, sa Mga Setting ng Paalala. Maaari ka ring magtakda ng ibang paalala para sa bawat klase.</string>
+    <string name="faq_q4">Paano mag-edit o magbura ng klase?</string>
+    <string name="faq_a4">I-tap ang klase sa Home o Iskedyul para buksan ang detalye nito. Mula roon, maaari mo itong i-edit o burahin.</string>
+    <string name="faq_q5">Paano palitan ang aking password?</string>
+    <string name="faq_a5">Pumunta sa Mga Setting, saka Palitan ang Password. Ilagay ang kasalukuyang password at pumili ng bago.</string>
+    <string name="faq_q6">Paano lumipat sa dark mode?</string>
+    <string name="faq_a6">Pumunta sa Mga Setting, saka Tema. Piliin ang Maliwanag, Madilim, o System para tumugma sa iyong telepono.</string>
+    <string name="app_about_title">Tungkol sa App</string>
+    <string name="app_about_tagline">Huwag nang lumiban sa klase.</string>
+    <string name="app_about_description">Tinutulungan ng Class Schedule Reminder ang mga estudyante na pagsama-samahin ang kanilang lingguhang klase at makatanggap ng magiliw na paalala bago ang bawat isa.</string>
+    <string name="app_about_version_label">Bersyon</string>
+    <string name="app_about_built_label">Ginawa gamit ang</string>
+    <string name="home_starts_in">Magsisimula sa %1$d min</string>
+    <string name="home_greeting_morning">Magandang umaga, %1$s</string>
+    <string name="home_greeting_afternoon">Magandang hapon, %1$s</string>
+    <string name="home_greeting_evening">Magandang gabi, %1$s</string>
+    <string name="home_next_class">Susunod na klase</string>
+    <string name="home_todays_classes">Mga klase ngayon</string>
+    <string name="home_view_schedule">Tingnan ang iskedyul</string>
+    <string name="home_notifications">Mga abiso</string>
+    <string name="home_add_class">Magdagdag ng klase</string>
+    <string name="back">Bumalik</string>
+    <string name="home_starts_in_hours">Magsisimula sa %1$d oras %2$d min</string>
+    <string name="home_in_progress">Kasalukuyang klase</string>
+    <string name="home_next_tomorrow">Bukas · %1$s</string>
+    <string name="home_next_later">%1$s · %2$s</string>
+    <string name="home_no_classes_today">Walang klase ngayon</string>
+    <string name="rem_channel_sound">Mga paalala sa klase (tunog)</string>
+    <string name="rem_channel_vibrate">Mga paalala sa klase (vibrate)</string>
+    <string name="rem_channel_silent">Mga paalala sa klase (tahimik)</string>
+    <string name="rem_class_title">Magsisimula ang %1$s sa %2$d min</string>
+    <string name="rem_class_title_now">Nagsisimula na ang %1$s</string>
+    <string name="rem_class_message">Silid %1$s · %2$s</string>
+    <string name="rem_summary_title">Ngayon: %1$d klase</string>
+    <string name="rem_summary_message">Unang klase: %1$s sa %2$s.</string>
+    <string name="rem_test_title">Pansubok na paalala</string>
+    <string name="rem_test_message">Gumagana ang mga paalala sa teleponong ito.</string>
+    <string name="rem_test_button">Magpadala ng pansubok na paalala</string>
+    <string name="rem_test_desc">Tiyaking lumalabas ang mga alerto sa teleponong ito.</string>
+    <string name="rem_permission_denied">Naka-block ang mga abiso. I-on ito sa mga setting ng telepono.</string>
+    <string name="edit_profile_photo_failed">Hindi magamit ang larawang iyon. Sumubok ng iba.</string>
+    <string name="edit_profile_remove_photo">Alisin ang larawan</string>
+    <string name="fpw_title">Nakalimutan ang password?</string>
+    <string name="fpw_message">Ilagay ang email ng iyong account. Padadalhan ka namin ng pansamantalang password.</string>
+    <string name="fpw_email">Email</string>
+    <string name="fpw_email_hint">ikaw\@halimbawa.com</string>
+    <string name="fpw_send">Ipadala ang pansamantalang password</string>
+    <string name="fpw_sending">Ipinapadala…</string>
+    <string name="fpw_back_to_login">Bumalik sa pag-log in</string>
+    <string name="fpw_sent_title">Tingnan ang iyong email</string>
+    <string name="fpw_sent_message">Nagpadala kami ng pansamantalang password sa %1$s. Mag-log in gamit ito, saka palitan sa Mga Setting → Palitan ang Password. Kung hindi mo makita, tingnan ang Spam folder.</string>
+    <string name="fpw_error_invalid">Maglagay ng wastong email address.</string>
+    <string name="fpw_error_no_account">Walang account na gumagamit ng email na ito.</string>
+    <string name="fpw_error_demo">Hindi maaaring i-reset ang demo account.</string>
+    <string name="fpw_error_not_configured">Hindi pa naka-set up ang pagpapadala ng email sa app na ito.</string>
+    <string name="fpw_error_failed">Hindi namin naipadala ang email. Suriin ang iyong internet at subukan muli.</string>
+    <string name="fpw_mail_subject">Ang iyong pansamantalang password</string>
+    <string name="fpw_mail_body">Kumusta,\n\nAng pansamantalang password mo para sa Class Schedule Reminder ay:\n\n%1$s\n\nMag-log in gamit ito, saka palitan sa Mga Setting > Palitan ang Password.\n\nKung hindi ikaw ang humiling nito, huwag mo na lang pansinin ang email na ito.</string>
+    <string name="lang_coming_soon">Malapit na</string>
+    <string-array name="schedule_day_names">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miyerkules</item>
+        <item>Huwebes</item>
+        <item>Biyernes</item>
+        <item>Sabado</item>
+        <item>Linggo</item>
+    </string-array>
+    <string-array name="schedule_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>H</item>
+        <item>B</item>
+        <item>S</item>
+        <item>L</item>
+    </string-array>
+    <string-array name="add_class_reminder_options">
+        <item>5 minuto bago</item>
+        <item>10 minuto bago</item>
+        <item>15 minuto bago</item>
+        <item>30 minuto bago</item>
+        <item>1 oras bago</item>
+    </string-array>
+    <string-array name="edit_profile_year_levels">
+        <item>Unang Taon</item>
+        <item>Ikalawang Taon</item>
+        <item>Ikatlong Taon</item>
+        <item>Ikaapat na Taon</item>
+        <item>Ikalimang Taon</item>
+    </string-array>
+</resources>

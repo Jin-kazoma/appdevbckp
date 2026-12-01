@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
+import com.example.classschedulereminderapplication.data.AppStorage
 import com.example.classschedulereminderapplication.data.ThemeMode
 import com.example.classschedulereminderapplication.data.ThemeSettings
 import com.example.classschedulereminderapplication.navigation.AppNavHost
@@ -16,6 +17,10 @@ import com.example.classschedulereminderapplication.ui.theme.ClassScheduleRemind
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Bring back everything that was saved last time
+        AppStorage.load(applicationContext)
+
         setContent {
             val systemDark = isSystemInDarkTheme()
             val dark = when (ThemeSettings.mode) {
@@ -40,5 +45,11 @@ class MainActivity : ComponentActivity() {
                 AppNavHost()
             }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Save everything whenever the app goes to the background
+        AppStorage.save(applicationContext)
     }
 }

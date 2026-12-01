@@ -1,9 +1,11 @@
 package com.example.classschedulereminderapplication.ui.screens.classes
 
 import android.app.TimePickerDialog
-import android.content.ActivityNotFoundException
+import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -59,12 +61,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.classschedulereminderapplication.R
-import com.example.classschedulereminderapplication.data.AuthRepository
 import com.example.classschedulereminderapplication.data.SampleClasses
+import com.example.classschedulereminderapplication.data.ScheduleParser
+import com.example.classschedulereminderapplication.data.ScheduleReader
 import com.example.classschedulereminderapplication.data.model.ClassItem
 import com.example.classschedulereminderapplication.data.model.SubjectColor
 import com.example.classschedulereminderapplication.data.model.formatTime
@@ -72,6 +76,9 @@ import com.example.classschedulereminderapplication.data.model.formatTimeRange
 import com.example.classschedulereminderapplication.ui.components.AppIcons
 import com.example.classschedulereminderapplication.ui.theme.CardBorder
 import com.example.classschedulereminderapplication.ui.theme.ClassScheduleReminderApplicationTheme
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 private enum class ImportStep { Choose, Scanning, Review, Failed, Success }
 
@@ -90,14 +97,6 @@ private data class ParsedClass(
 private val dayNames =
     listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
-/** DEMO ONLY: what the "reader" finds. Replaced by real text recognition later. */
-private fun demoResult() = listOf(
-    ParsedClass("Math 101", 0, 480, 570, "Room 204", "Dr. Anika Patel", SubjectColor.Indigo),
-    ParsedClass("Biology Lab", 0, 600, 680, "CS Lab", "Dr. Maya Chen", SubjectColor.Teal),
-    ParsedClass("English", 0, 900, 960, "Room 111", "Prof. Elena Brooks", SubjectColor.Pink),
-    ParsedClass("Modern History", 1, 540, 615, "Room 110", "Prof. James Miller", SubjectColor.Orange, needsCheck = true)
-)
-
 private fun displayName(context: Context, uri: Uri): String {
     context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
         val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
@@ -107,8 +106,8 @@ private fun displayName(context: Context, uri: Uri): String {
 }
 
 /**
- * Import Schedule flow (Figma: Import Schedule, Scanning, Review Classes,
- * Import Failed, Import Success). One screen that switches between the steps.
+ * Import Schedule flow: choose a file -> reading -> review -> saved (or failed).
+ * The photo or PDF is read on the phone and the classes are found by ScheduleParser.
  */
 @Composable
 fun ImportScheduleScreen(
@@ -122,30 +121,38 @@ fun ImportScheduleScreen(
 
     var step by remember { mutableStateOf(ImportStep.Choose) }
     var fileName by remember { mutableStateOf("") }
-    var willFail by remember { mutableStateOf(false) }
+    var pickedUri by remember { mutableStateOf<Uri?>(null) }
+    var cameraUri by remember { mutableStateOf<Uri?>(null) }
     var scanId by remember { mutableStateOf(0) }
     var savedCount by remember { mutableStateOf(0) }
     var editingIndex by remember { mutableStateOf<Int?>(null) }
     val items = remember { mutableStateListOf<ParsedClass>() }
     val progress = remember { Animatable(0f) }
 
-    fun startScan(name: String, fail: Boolean) {
+    fun startScan(uri: Uri, name: String) {
+        pickedUri = uri
         fileName = name
-        willFail = fail
         scanId += 1
         step = ImportStep.Scanning
     }
 
     // ---- File pickers ----
     val cameraLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.TakePicturePreview()
-    ) { bitmap ->
-        if (bitmap != null) startScan("schedule_photo.jpg", false)
+        ActivityResultContracts.TakePicture()
+    ) { taken ->
+        val uri = cameraUri
+        if (taken && uri != null) {
+            startScan(uri, "schedule_photo.jpg")
+        } else if (uri != null) {
+            // Cancelled: remove the empty picture
+            runCatching { context.contentResolver.delete(uri, null, null) }
+            cameraUri = null
+        }
     }
     val galleryLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri ->
-        if (uri != null) startScan(displayName(context, uri), false)
+        if (uri != null) startScan(uri, displayName(context, uri))
     }
     val pdfLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -153,20 +160,54 @@ fun ImportScheduleScreen(
         if (uri != null) {
             val type = context.contentResolver.getType(uri).orEmpty()
             val readable = type == "application/pdf" || type.startsWith("image/")
-            startScan(displayName(context, uri), !readable)
+            if (readable) startScan(uri, displayName(context, uri)) else step = ImportStep.Failed
         }
     }
 
-    // ---- The "reading" animation. Leaving the Scanning step cancels it. ----
+    // ---- Read the file and find the classes. Leaving the Scanning step cancels it. ----
     LaunchedEffect(step, scanId) {
         if (step != ImportStep.Scanning) return@LaunchedEffect
+        val uri = pickedUri
+        if (uri == null) {
+            step = ImportStep.Failed
+            return@LaunchedEffect
+        }
         progress.snapTo(0f)
-        progress.animateTo(1f, tween(durationMillis = 2600, easing = LinearEasing))
-        if (willFail) {
+        val found = coroutineScope {
+            val animation = launch {
+                progress.animateTo(0.9f, tween(durationMillis = 6000, easing = LinearEasing))
+            }
+            val result = try {
+                ScheduleParser.parse(ScheduleReader.readText(context, uri))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                emptyList()
+            }
+            animation.cancel()
+            result
+        }
+        progress.animateTo(1f, tween(durationMillis = 300, easing = LinearEasing))
+        if (found.isEmpty()) {
             step = ImportStep.Failed
         } else {
+            val palette = SubjectColor.values()
+            val order = found.map { it.name }.distinct()
             items.clear()
-            items.addAll(demoResult())
+            found.forEach { f ->
+                items.add(
+                    ParsedClass(
+                        name = f.name,
+                        day = f.day,
+                        start = f.start,
+                        end = f.end,
+                        room = f.room,
+                        instructor = f.instructor,
+                        color = palette[order.indexOf(f.name) % palette.size],
+                        needsCheck = f.needsCheck
+                    )
+                )
+            }
             step = ImportStep.Review
         }
     }
@@ -187,9 +228,24 @@ fun ImportScheduleScreen(
                 onBackClick = onBackClick,
                 onCameraClick = {
                     try {
-                        cameraLauncher.launch(null)
-                    } catch (e: ActivityNotFoundException) {
-                        step = ImportStep.Failed // no camera app on this device
+                        val values = ContentValues().apply {
+                            put(MediaStore.Images.Media.DISPLAY_NAME, "schedule_${System.currentTimeMillis()}.jpg")
+                            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                            if (Build.VERSION.SDK_INT >= 29) {
+                                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/ClassSchedule")
+                            }
+                        }
+                        val uri = context.contentResolver.insert(
+                            MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values
+                        )
+                        if (uri == null) {
+                            step = ImportStep.Failed
+                        } else {
+                            cameraUri = uri
+                            cameraLauncher.launch(uri)
+                        }
+                    } catch (e: Exception) {
+                        step = ImportStep.Failed // no camera app, or no permission to save the photo
                     }
                 },
                 onGalleryClick = { galleryLauncher.launch("image/*") },
@@ -208,22 +264,31 @@ fun ImportScheduleScreen(
                 onToggle = { index -> items[index] = items[index].copy(checked = !items[index].checked) },
                 onEditClick = { index -> editingIndex = index },
                 onSaveClick = {
-                    val chosen = items.filter { it.checked }
-                    chosen.forEach { p ->
-                        SampleClasses.weekClasses.add(
-                            ClassItem(
-                                id = SampleClasses.nextId(),
-                                name = p.name,
-                                day = p.day,
-                                startMinutes = p.start,
-                                endMinutes = p.end,
-                                room = p.room,
-                                color = p.color,
-                                instructor = p.instructor.ifBlank { null }
+                    var added = 0
+                    items.filter { it.checked }.forEach { p ->
+                        val alreadyThere = SampleClasses.weekClasses.any {
+                            it.name.equals(p.name, ignoreCase = true) &&
+                                    it.day == p.day &&
+                                    it.startMinutes == p.start &&
+                                    it.endMinutes == p.end
+                        }
+                        if (!alreadyThere) {
+                            SampleClasses.weekClasses.add(
+                                ClassItem(
+                                    id = SampleClasses.nextId(),
+                                    name = p.name,
+                                    day = p.day,
+                                    startMinutes = p.start,
+                                    endMinutes = p.end,
+                                    room = p.room,
+                                    color = p.color,
+                                    instructor = p.instructor.ifBlank { null }
+                                )
                             )
-                        )
+                            added += 1
+                        }
                     }
-                    savedCount = chosen.size
+                    savedCount = added
                     step = ImportStep.Success
                 }
             )
@@ -499,7 +564,7 @@ private fun ColumnScope.ScanningStep(
     ) {
         Spacer(modifier = Modifier.height(0.dp))
 
-        // Preview of the file being read
+        // The file being read
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -512,65 +577,28 @@ private fun ColumnScope.ScanningStep(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .height(200.dp)
                     .clip(paperShape)
                     .background(colors.surface)
                     .border(1.dp, CardBorder, paperShape)
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = "Fall 2026 · Class schedule",
-                        style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
-                        color = colors.onSurface
-                    )
-                    Text(
-                        text = "${AuthRepository.currentUserName} · Undergraduate",
-                        style = TextStyle(fontSize = 12.sp),
-                        color = colors.onSurfaceVariant
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(1.dp)
-                        .background(colors.outline)
-                )
-                demoResult().forEach { p ->
-                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                        Text(
-                            text = p.name,
-                            style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
-                            color = colors.onSurface
-                        )
-                        Text(
-                            text = "${dayNames[p.day]} · ${formatTimeRange(p.start, p.end)}",
-                            style = TextStyle(fontSize = 11.sp),
-                            color = colors.onSurfaceVariant
-                        )
-                        Text(
-                            text = "${p.room} · ${p.instructor}",
-                            style = TextStyle(fontSize = 11.sp),
-                            color = colors.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Icon(
                     imageVector = AppIcons.FileText,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(56.dp),
                     tint = colors.primary
                 )
+                Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.imp_file_info, fileName),
-                    style = TextStyle(fontSize = 13.sp),
-                    color = colors.onSurfaceVariant,
-                    maxLines = 1
+                    text = fileName,
+                    style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    color = colors.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -785,16 +813,17 @@ private fun EditFoundClassDialog(
     var name by remember { mutableStateOf(item.name) }
     var room by remember { mutableStateOf(item.room) }
     var instructor by remember { mutableStateOf(item.instructor) }
+    var day by remember { mutableStateOf(item.day) }
     var start by remember { mutableStateOf(item.start) }
     var end by remember { mutableStateOf(item.end) }
-    var timeChanged by remember { mutableStateOf(false) }
+    var changed by remember { mutableStateOf(false) }
 
     fun pickTime(current: Int, onPicked: (Int) -> Unit) {
         TimePickerDialog(
             context,
             { _, hour, minute ->
                 onPicked(hour * 60 + minute)
-                timeChanged = true
+                changed = true
             },
             current / 60,
             current % 60,
@@ -806,7 +835,10 @@ private fun EditFoundClassDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.imp_edit_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -824,6 +856,15 @@ private fun EditFoundClassDialog(
                     onValueChange = { instructor = it },
                     label = { Text(stringResource(R.string.imp_field_instructor)) },
                     singleLine = true
+                )
+                TimeChip(
+                    label = "Day (tap to change)",
+                    value = dayNames[day],
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        day = (day + 1) % 7
+                        changed = true
+                    }
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     TimeChip(
@@ -849,9 +890,10 @@ private fun EditFoundClassDialog(
                             name = name.trim().ifBlank { item.name },
                             room = room.trim(),
                             instructor = instructor.trim(),
+                            day = day,
                             start = start,
                             end = if (end > start) end else start + 60,
-                            needsCheck = item.needsCheck && !timeChanged
+                            needsCheck = item.needsCheck && !changed
                         )
                     )
                 }

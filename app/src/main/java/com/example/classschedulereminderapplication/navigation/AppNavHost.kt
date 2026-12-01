@@ -71,7 +71,7 @@ private fun NavHostController.navigateToTab(item: BottomNavItem) {
 
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = Routes.WELCOME) {
+    NavHost(navController = navController, startDestination = if (com.example.classschedulereminderapplication.data.AuthRepository.currentUserEmail.isNotEmpty()) Routes.HOME else Routes.WELCOME) {
         composable(Routes.WELCOME) {
             WelcomeScreen(
                 onLogInClick = { navController.navigate(Routes.LOGIN) },

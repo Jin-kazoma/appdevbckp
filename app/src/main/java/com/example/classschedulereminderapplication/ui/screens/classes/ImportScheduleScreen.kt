@@ -178,7 +178,7 @@ fun ImportScheduleScreen(
                 progress.animateTo(0.9f, tween(durationMillis = 6000, easing = LinearEasing))
             }
             val result = try {
-                ScheduleParser.parse(ScheduleReader.readText(context, uri))
+                ScheduleReader.readAndParse(context, uri)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

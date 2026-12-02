@@ -177,7 +177,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             AddClassScreen(
                 onBackClick = { navController.popBackStack() },
                 // After saving, show the Schedule so the new class is visible
-                onClassSaved = { navController.navigateToTab(BottomNavItem.Schedule) },
+                onClassSaved = { navController.popBackStack(Routes.HOME, false); navController.navigateToTab(BottomNavItem.Schedule) },
                 onImportClick = { navController.navigate(Routes.IMPORT_SCHEDULE) }
             )
         }
@@ -213,7 +213,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         // Placeholders until we build these screens (use the phone's back button to return)
         composable(Routes.HELP) { com.example.classschedulereminderapplication.ui.screens.settings.HelpScreen(onBackClick = { navController.popBackStack() }) }
         composable(Routes.ABOUT) { com.example.classschedulereminderapplication.ui.screens.settings.AboutScreen(onBackClick = { navController.popBackStack() }) }
-        composable(Routes.IMPORT_SCHEDULE) { com.example.classschedulereminderapplication.ui.screens.classes.ImportScheduleScreen(onBackClick = { navController.popBackStack() }, onAddManuallyClick = { navController.navigate(Routes.ADD_CLASS) { popUpTo(Routes.IMPORT_SCHEDULE) { inclusive = true } } }, onDone = { navController.navigateToTab(BottomNavItem.Schedule) }) }
+        composable(Routes.IMPORT_SCHEDULE) { com.example.classschedulereminderapplication.ui.screens.classes.ImportScheduleScreen(onBackClick = { navController.popBackStack() }, onAddManuallyClick = { navController.navigate(Routes.ADD_CLASS) { popUpTo(Routes.IMPORT_SCHEDULE) { inclusive = true } } }, onDone = { navController.popBackStack(Routes.HOME, false); navController.navigateToTab(BottomNavItem.Schedule) }) }
     }
 }
 
